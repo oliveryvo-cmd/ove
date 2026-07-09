@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>O.V.E — Oliver Vo Empire Store</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Nunito:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--black:#080808;--dark:#111;--gold:#c9a84c;--white:#f5f5f0;}
+body{background:var(--black);color:var(--white);font-family:'Nunito',sans-serif;overflow-x:hidden;}
+
+/* TOP BAR */
+.topbar{background:#000;padding:8px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);}
+.topbar p{font-size:12px;color:#555;letter-spacing:2px;}
+.topbar span{color:var(--gold);}
+
+/* NAV */
+nav{background:#0d0d0d;border-bottom:3px solid var(--gold);padding:0 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.nav-logo{font-family:'Oswald',sans-serif;font-size:36px;font-weight:700;letter-spacing:6px;padding:16px 0;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:0;}
+.nav-links a{color:#aaa;text-decoration:none;font-size:13px;font-weight:900;letter-spacing:2px;padding:20px 16px;transition:color .2s;border-left:1px solid #222;}
+.nav-links a:hover{color:var(--gold);}
+.cart-btn{background:var(--gold);color:#000;border:none;padding:10px 20px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:2px;font-weight:700;cursor:pointer;margin-left:16px;}
+
+/* HERO */
+.hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px;background:radial-gradient(ellipse at center,#1a1400 0%,#080808 70%);border-bottom:3px solid var(--gold);}
+.hero-tag{background:var(--gold);color:#000;padding:6px 24px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:4px;font-weight:700;margin-bottom:24px;display:inline-block;}
+.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(60px,14vw,140px);font-weight:700;letter-spacing:8px;line-height:0.9;margin-bottom:16px;background:linear-gradient(180deg,#fff 0%,#c9a84c 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-family:'Oswald',sans-serif;font-size:clamp(14px,2.5vw,22px);letter-spacing:4px;color:var(--gold);margin-bottom:16px;}
+.hero-rule{width:120px;height:2px;background:var(--gold);margin:16px auto;}
+.hero p{font-size:18px;color:#666;max-width:560px;line-height:1.8;margin-bottom:40px;}
+.btn-gold{background:var(--gold);border:none;padding:16px 48px;font-family:'Oswald',sans-serif;font-size:20px;letter-spacing:3px;color:#000;cursor:pointer;font-weight:700;transition:all .2s;text-decoration:none;display:inline-block;margin:6px;}
+.btn-gold:hover{background:#e8c060;transform:translateY(-2px);}
+.btn-dark{background:transparent;border:2px solid var(--gold);padding:16px 48px;font-family:'Oswald',sans-serif;font-size:20px;letter-spacing:3px;color:var(--gold);cursor:pointer;font-weight:700;transition:all .2s;text-decoration:none;display:inline-block;margin:6px;}
+.btn-dark:hover{background:var(--gold);color:#000;}
+
+/* BRANDS */
+.brands{background:#000;border-bottom:3px solid #1a1a1a;padding:24px 40px;display:flex;justify-content:center;gap:60px;flex-wrap:wrap;}
+.brand{text-align:center;}
+.brand-name{font-family:'Oswald',sans-serif;font-size:20px;letter-spacing:3px;color:var(--gold);}
+.brand-sub{font-size:11px;color:#444;letter-spacing:2px;margin-top:2px;}
+
+/* PRODUCTS */
+.products-section{padding:100px 20px;max-width:1200px;margin:0 auto;}
+.sec-header{text-align:center;margin-bottom:60px;}
+.sec-tag{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:4px;color:var(--gold);margin-bottom:8px;}
+.sec-title{font-family:'Oswald',sans-serif;font-size:clamp(28px,5vw,52px);font-weight:700;letter-spacing:2px;}
+.sec-rule{width:60px;height:3px;background:var(--gold);margin:12px auto 0;}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;}
+
+.product{background:#0d0d0d;border:1px solid #1a1a1a;transition:transform .3s,border-color .3s;cursor:pointer;}
+.product:hover{transform:translateY(-6px);border-color:var(--gold);}
+.product-img{width:100%;height:200px;display:flex;align-items:center;justify-content:center;font-size:72px;border-bottom:1px solid #1a1a1a;}
+.product-body{padding:20px;}
+.product-brand{font-size:11px;color:var(--gold);letter-spacing:3px;font-weight:900;margin-bottom:6px;}
+.product-name{font-family:'Oswald',sans-serif;font-size:20px;margin-bottom:8px;}
+.product-desc{font-size:13px;color:#666;line-height:1.6;margin-bottom:16px;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;}
+.product-price{font-family:'Oswald',sans-serif;font-size:24px;color:var(--gold);}
+.add-btn{background:var(--gold);border:none;padding:8px 20px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2px;color:#000;cursor:pointer;font-weight:700;transition:background .2s;}
+.add-btn:hover{background:#e8c060;}
+
+/* CATEGORY FILTER */
+.filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px;}
+.filter-btn{background:transparent;border:2px solid #222;color:#666;padding:8px 24px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2px;cursor:pointer;transition:all .2s;}
+.filter-btn:hover,.filter-btn.active{border-color:var(--gold);color:var(--gold);}
+
+/* CART */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;display:none;justify-content:flex-end;}
+.cart-overlay.open{display:flex;}
+.cart-panel{background:#0d0d0d;border-left:3px solid var(--gold);width:380px;max-width:100%;padding:32px;overflow-y:auto;display:flex;flex-direction:column;}
+.cart-title{font-family:'Oswald',sans-serif;font-size:24px;letter-spacing:3px;color:var(--gold);margin-bottom:24px;border-bottom:1px solid #222;padding-bottom:16px;}
+.cart-items{flex:1;}
+.cart-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #111;}
+.cart-item-icon{font-size:32px;flex-shrink:0;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-family:'Oswald',sans-serif;font-size:16px;margin-bottom:4px;}
+.cart-item-price{color:var(--gold);font-weight:700;}
+.cart-item-remove{color:#444;cursor:pointer;font-size:18px;align-self:center;}
+.cart-item-remove:hover{color:#fff;}
+.cart-empty{text-align:center;color:#444;padding:40px 0;font-size:16px;}
+.cart-total{border-top:2px solid var(--gold);padding-top:20px;margin-top:20px;}
+.cart-total-row{display:flex;justify-content:space-between;font-family:'Oswald',sans-serif;font-size:22px;margin-bottom:16px;}
+.cart-total-row span:last-child{color:var(--gold);}
+.checkout-btn{width:100%;background:var(--gold);border:none;padding:16px;font-family:'Oswald',sans-serif;font-size:18px;letter-spacing:3px;color:#000;cursor:pointer;font-weight:700;}
+.close-cart{float:right;background:none;border:none;color:#666;font-size:24px;cursor:pointer;margin-top:-8px;}
+
+/* ABOUT */
+.about{background:#000;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);padding:100px 20px;text-align:center;}
+.about-inner{max-width:700px;margin:0 auto;}
+.about h2{font-family:'Oswald',sans-serif;font-size:clamp(28px,5vw,52px);letter-spacing:3px;color:var(--gold);margin-bottom:20px;}
+.about p{font-size:17px;color:#888;line-height:1.9;margin-bottom:16px;}
+.about-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px;}
+.a-tag{background:transparent;border:2px solid var(--gold);color:var(--gold);font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:3px;padding:6px 18px;}
+
+/* FOOTER */
+footer{background:#000;border-top:3px solid var(--gold);padding:40px 20px;text-align:center;}
+footer p{color:#333;font-size:13px;letter-spacing:1px;line-height:2;}
+footer span{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <p>FREE DELIVERY IN LADERA RANCH · <span>FOUNDED BY OLIVER VO, AGE 10</span></p>
+  <p><span>oliveryvo-cmd.github.io/ove</span></p>
+</div>
+
+<nav>
+  <div class="nav-logo">O<span>.</span>V<span>.</span>E</div>
+  <div class="nav-links">
+    <a href="#products">SHOP</a>
+    <a href="#brightwing">BRIGHTWING</a>
+    <a href="#sabo">S.A.B.O</a>
+    <a href="#amidon">AMIDON</a>
+    <a href="#about">FOUNDER</a>
+  </div>
+  <button class="cart-btn" onclick="openCart()">🛒 CART (<span id="cartCount">0</span>)</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">THE OFFICIAL STORE</div>
+  <h1>O.V.E</h1>
+  <div class="hero-sub">OLIVER VO EMPIRE</div>
+  <div class="hero-rule"></div>
+  <p>One store. Every company. Everything Oliver Vo has ever built — BrightWing joy boxes, S.A.B.O gear, and AMIDON cards — all in one place.</p>
+  <div>
+    <a href="#products" class="btn-gold">SHOP NOW →</a>
+    <a href="#about" class="btn-dark">MEET THE FOUNDER</a>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands">
+  <div class="brand"><div class="brand-name">🕊 BRIGHTWING</div><div class="brand-sub">JOY BOXES FOR KIDS</div></div>
+  <div class="brand"><div class="brand-name">🛡️ S.A.B.O</div><div class="brand-sub">ANTI-BULLYING GEAR</div></div>
+  <div class="brand"><div class="brand-name">👾 AMIDON</div><div class="brand-sub">MONSTER CARDS</div></div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products-section" id="products">
+  <div class="sec-header">
+    <div class="sec-tag">EVERYTHING IN ONE PLACE</div>
+    <div class="sec-title">SHOP THE EMPIRE</div>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all',this)">ALL</button>
+    <button class="filter-btn" onclick="filterProducts('brightwing',this)">🕊 BRIGHTWING</button>
+    <button class="filter-btn" onclick="filterProducts('sabo',this)">🛡️ S.A.B.O</button>
+    <button class="filter-btn" onclick="filterProducts('amidon',this)">👾 AMIDON</button>
+  </div>
+
+  <div class="products" id="productsGrid"></div>
+</div>
+
+<!-- ABOUT -->
+<div class="about" id="about">
+  <div class="about-inner">
+    <span style="font-size:80px;display:block;margin-bottom:20px;">🚲</span>
+    <h2>MEET OLIVER VO</h2>
+    <p>O.V.E is the official store of Oliver Vo, age 10, from Ladera Ranch, California. Oliver has Tourette syndrome and has built 12 companies to help people, fight bullying, and bring joy to kids everywhere.</p>
+    <p>Every purchase directly supports a 10-year-old kid who packs boxes by hand, delivers by bike, and is building an empire one company at a time.</p>
+    <div class="about-tags">
+      <span class="a-tag">AGE 10</span>
+      <span class="a-tag">LADERA RANCH</span>
+      <span class="a-tag">12 COMPANIES</span>
+      <span class="a-tag">TOURETTE SYNDROME</span>
+      <span class="a-tag">SERIAL FOUNDER</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <span>O.V.E — OLIVER VO EMPIRE</span></p>
+  <p>BrightWing · S.A.B.O · AMIDON · Founded by Oliver Vo · Age 10 · Ladera Ranch, CA</p>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+  <div class="cart-panel">
+    <div class="cart-title">YOUR CART <button class="close-cart" onclick="closeCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total" id="cartTotal" style="display:none;">
+      <div class="cart-total-row"><span>TOTAL</span><span id="cartTotalPrice">$0</span></div>
+      <button class="checkout-btn" onclick="checkout()">CHECKOUT — EMAIL ORDER →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [
+  // BRIGHTWING
+  { id:1, cat:'brightwing', icon:'🕊', brand:'BRIGHTWING', name:'Mini Wing Box', desc:'A small but mighty surprise box packed with fun toys and a handwritten note from Oliver.', price:15 },
+  { id:2, cat:'brightwing', icon:'📦', brand:'BRIGHTWING', name:'Joy Box', desc:'The classic BrightWing box. Slime, toys, Mini Brands, and Oliver\'s personal note inside.', price:30 },
+  { id:3, cat:'brightwing', icon:'🎁', brand:'BRIGHTWING', name:'Big Wing Box', desc:'The biggest BrightWing box. More toys, more surprises, more joy. For the kid who deserves it all.', price:50 },
+  { id:4, cat:'brightwing', icon:'👑', brand:'BRIGHTWING', name:'Ultimate Wing Box', desc:'The ultimate experience. Everything plus a custom Labubu figure and a special message from Oliver.', price:100 },
+  // SABO
+  { id:5, cat:'sabo', icon:'🛡️', brand:'S.A.B.O', name:'Recruit Kit', desc:'Official S.A.B.O Recruit card, oath card, mission form, and membership badge. Start your journey.', price:10 },
+  { id:6, cat:'sabo', icon:'🎖️', brand:'S.A.B.O', name:'Agent Upgrade Kit', desc:'Earn your Agent rank. Includes Agent rank card, new badge, and 3 official S.A.B.O missions.', price:20 },
+  { id:7, cat:'sabo', icon:'📋', brand:'S.A.B.O', name:'Chapter Starter Pack', desc:'Everything a school chapter needs — 10 enlistment forms, rank cards, mission guides, and a chapter banner.', price:35 },
+  { id:8, cat:'sabo', icon:'⭐', brand:'S.A.B.O', name:'Officer Badge Bundle', desc:'Official S.A.B.O Officer badge, rank certificate signed by Oliver, and the Officer handbook.', price:25 },
+  // AMIDON
+  { id:9, cat:'amidon', icon:'🪨', brand:'AMIDON', name:'Ridgegal Card Pack', desc:'5 official Ridgegal trading cards — Common, Rare, Epic, and a chance at Legendary. AMIDON #001.', price:8 },
+  { id:10, cat:'amidon', icon:'👼', brand:'AMIDON', name:'Trivex Legendary Card', desc:'The rarest AMIDON card. One Trivex — Cosmic, Heavenly, Elemental. Gold holographic finish.', price:25 },
+  { id:11, cat:'amidon', icon:'🃏', brand:'AMIDON', name:'Starter Deck', desc:'Your first AMIDON deck. 15 cards, all types, ready to battle. The perfect way to start your collection.', price:15 },
+  { id:12, cat:'amidon', icon:'📦', brand:'AMIDON', name:'Mystery Pack', desc:'10 random AMIDON cards. Could be anything. Could be Legendary. Only one way to find out.', price:12 },
+];
+
+let cart = [];
+
+function renderProducts(filter='all'){
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product" data-cat="${p.cat}">
+      <div class="product-img" style="background:${p.cat==='brightwing'?'#0a1a2e':p.cat==='sabo'?'#0a1628':'#0a0a14'}">${p.icon}</div>
+      <div class="product-body">
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">$${p.price}</div>
+          <button class="add-btn" onclick="addToCart(${p.id})">ADD TO CART</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function addToCart(id){
+  const p = PRODUCTS.find(p => p.id === id);
+  const existing = cart.find(c => c.id === id);
+  if(existing) existing.qty++;
+  else cart.push({...p, qty:1});
+  updateCartCount();
+  openCart();
+}
+
+function updateCartCount(){
+  document.getElementById('cartCount').textContent = cart.reduce((s,i)=>s+i.qty,0);
+}
+
+function openCart(){
+  document.getElementById('cartOverlay').classList.add('open');
+  renderCart();
+}
+
+function closeCart(){
+  document.getElementById('cartOverlay').classList.remove('open');
+}
+
+function renderCart(){
+  const el = document.getElementById('cartItems');
+  const totalEl = document.getElementById('cartTotal');
+  if(cart.length === 0){
+    el.innerHTML = '<div class="cart-empty">Your cart is empty.</div>';
+    totalEl.style.display = 'none';
+    return;
+  }
+  el.innerHTML = cart.map((item,i) => `
+    <div class="cart-item">
+      <div class="cart-item-icon">${item.icon}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name} x${item.qty}</div>
+        <div class="cart-item-price">$${item.price * item.qty}</div>
+      </div>
+      <div class="cart-item-remove" onclick="removeFromCart(${i})">✕</div>
+    </div>`).join('');
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cartTotalPrice').textContent = '$' + total;
+  totalEl.style.display = 'block';
+}
+
+function removeFromCart(i){
+  cart.splice(i,1);
+  updateCartCount();
+  renderCart();
+}
+
+function checkout(){
+  const items = cart.map(i => `${i.name} x${i.qty} ($${i.price*i.qty})`).join('%0A');
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  window.location.href = `mailto:troungnvo@icloud.com?subject=OVE Store Order&body=Hello Oliver!%0A%0AI would like to order:%0A%0A${items}%0A%0ATOTAL: $${total}%0A%0AName:%0AAddress:%0APhone:`;
+}
+
+renderProducts();
+</script>
+</body>
+</html>
